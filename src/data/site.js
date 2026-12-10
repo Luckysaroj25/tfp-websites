@@ -230,7 +230,14 @@ export const PROCESS = [
 // CVs and job questions go to this email.
 export const CAREERS_EMAIL = COMPANY.email
 
-// Current job openings, shown in the Careers section of the Contact Us page.
+// LIVE JOBS FROM GOOGLE SHEETS
+// Paste the "Publish to web" CSV link of your Jobs sheet here, e.g.
+//   'https://docs.google.com/spreadsheets/d/e/2PACX-xxxxxxxx/pub?gid=0&single=true&output=csv'
+// Once set, jobs are posted and closed from the sheet (Active = Yes / No) with no rebuild.
+// Leave it empty ('') to use the JOBS list below instead.
+export const JOBS_SHEET_CSV = ''
+
+// Job openings used ONLY when JOBS_SHEET_CSV above is empty.
 // Leave the list empty when you are not hiring – the page then invites people to send their CV.
 // To add a job, copy this example inside the [ ] and fill it in (dates as YYYY-MM-DD):
 //   {

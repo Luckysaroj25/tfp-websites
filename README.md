@@ -57,15 +57,26 @@ All text, products and contact details are in **`src/data/site.js`**.
 - **Licences & registrations:** the FSSAI licence and Udyam (MSME) registration are in `REGISTRATIONS`. They appear on the About Us page and in the footer. Add only official, confirmed registrations.
 - Keep product text factual. Do not add health benefits, certifications or claims that have not been confirmed.
 
-## Careers / job openings
+## Careers / job openings (managed from Google Sheets)
 
 The Careers section is on the Contact Us page (`/contact#careers`, or `/careers`).
+Jobs are managed from a Google Sheet, so posting or closing a job needs **no code change and no re-upload**.
 
-- **No openings:** keep `JOBS = []` in `src/data/site.js`. The section says there are no openings and invites people to email their CV.
-- **To post a job:** copy the example in the comment above `JOBS` into the list and fill it in. Each job gets a card with **Apply by email** (subject and message filled in, CV attached by the applicant) and **Ask on WhatsApp**.
-- **Closing date:** set `closes` and the job disappears automatically after that date.
-- While a job is live, the page also includes Google Jobs data so the role can show up in Google job searches.
-- CVs go to `CAREERS_EMAIL` (currently info@trimurtifoodproducts.com). Nothing is stored on the website.
+**One-time setup**
+1. Upload `TRIMURTI-Careers-Sheet.xlsx` to Google Drive and save it as a Google Sheet.
+2. In the sheet: **File → Share → Publish to web** → choose the **Jobs** tab → **Comma-separated values (.csv)** → **Publish**, and copy the link.
+3. Paste the link into `JOBS_SHEET_CSV` in `src/data/site.js`, run `npm run build`, and upload `dist/` once.
+
+**Day-to-day (in the Google Sheet only)**
+- Close a job: set **Active** to **No**. Post a job: add a row with **Active = Yes**.
+- Optional **Closes** date (e.g. `31 Jan 2027`): the job hides itself after that date.
+- Changes appear on the website within about 5 minutes (Google caches published sheets).
+- No active jobs: the website shows "No openings right now" with the Send your CV box.
+- The published sheet is public, so do not put private information in it.
+
+If the sheet cannot be reached, the website shows no jobs (never old ones) and keeps the Send your CV box.
+When `JOBS_SHEET_CSV` is empty, the `JOBS` list in `src/data/site.js` is used instead.
+CVs go to `CAREERS_EMAIL` (currently info@trimurtifoodproducts.com). Nothing is stored on the website.
 
 ## How the enquiry forms work
 

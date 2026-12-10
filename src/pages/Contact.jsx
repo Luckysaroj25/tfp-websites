@@ -1,9 +1,9 @@
-import { CAREERS_EMAIL, COMPANY, JOBS, fullAddress, waLink } from '../data/site'
+import { CAREERS_EMAIL, COMPANY, fullAddress, waLink } from '../data/site'
+import { useJobs } from '../data/jobs'
 import { Social } from '../components/Layout'
 import { EnquiryForm, PageHero, usePageMeta } from '../components/Shared'
 import * as I from '../components/Icons'
 
-const today = () => new Date().toISOString().slice(0, 10)
 const applyMail = (job) => `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(job ? `Job application – ${job.title}` : 'Job application – CV')}&body=${encodeURIComponent(
   `Hello ${COMPANY.name} team,\n\nI would like to apply${job ? ` for the ${job.title} role` : ''}. My CV is attached.\n\nName:\nMobile number:\nCity:\nExperience:\n\nThank you.`)}`
 
@@ -24,8 +24,7 @@ function jobsLd(jobs) {
   }
 }
 
-function Careers() {
-  const jobs = JOBS.filter((j) => !j.closes || j.closes >= today())
+function Careers({ jobs, status }) {
   return (
     <section className="section careers" id="careers" aria-labelledby="careers-title">
       <div className="container">
@@ -35,7 +34,11 @@ function Careers() {
           <p>Join a growing Mumbai food company behind the TRIMURTI and SLUQ brands.</p>
         </div>
 
-        {jobs.length > 0 ? (
+        {status === 'loading' ? (
+          <div className="careers__loading" role="status" aria-live="polite">
+            <span className="careers__spinner" aria-hidden="true" /> Loading current openings…
+          </div>
+        ) : jobs.length > 0 ? (
           <div className="jobs">
             {jobs.map((j) => (
               <article key={j.id} className="job reveal">
@@ -83,11 +86,12 @@ function Careers() {
 }
 
 export default function Contact() {
+  const { jobs, status } = useJobs()
   usePageMeta({
     title: 'Contact Us',
     description: `Contact Trimurti Food Products, Sakinaka, Mumbai 400072. Phone / WhatsApp ${COMPANY.phone}, email ${COMPANY.email}.`,
     path: '/contact',
-    jsonLd: JOBS.some((j) => !j.closes || j.closes >= today()) ? jobsLd(JOBS.filter((j) => !j.closes || j.closes >= today())) : undefined,
+    jsonLd: jobs.length ? jobsLd(jobs) : undefined,
   })
   const cards = [
     [<I.WhatsApp key="i" />, 'WhatsApp', COMPANY.phone, waLink('Hello Trimurti Food Products!'), true],
@@ -118,7 +122,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <Careers />
+      <Careers jobs={jobs} status={status} />
 
       <section className="map" aria-label="Map">
         <iframe title={`Map showing ${COMPANY.name}, ${COMPANY.address.line2}, Mumbai`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
