@@ -1,0 +1,4 @@
+Pack photos for TRIMURTI products. pr1–pr4 are downloaded by `npm run fetch-assets`.
+Add:
+  ginger-garlic-paste.png – TRIMURTI Ginger Garlic Paste pack photo
+New products: add the photo here and point to it from src/data/site.js.

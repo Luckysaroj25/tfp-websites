@@ -1,3 +1,8 @@
 node_modules/
-.DS_Store
+dist/
+preview-dist/
+preview/
+deploy/
 Claude outputs/
+.DS_Store
+*.log
