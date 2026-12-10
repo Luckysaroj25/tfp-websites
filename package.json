@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && node scripts/postbuild.mjs && vite build --config vite.offline.config.js && node -e \"require('fs').copyFileSync('offline-dist/index.html','dist/PREVIEW-double-click-to-open.html')\"",
     "preview": "vite preview",
     "fetch-assets": "node scripts/fetch-assets.mjs",
     "deploy:gh": "vite build --base=/tfp-websites/ && node scripts/postbuild.mjs && gh-pages -d dist",
-    "build:preview": "vite build --config vite.preview.config.js"
+    "build:preview": "vite build --config vite.preview.config.js",
+    "build:offline": "vite build --config vite.offline.config.js"
   },
   "dependencies": {
     "react": "^19.3.1",

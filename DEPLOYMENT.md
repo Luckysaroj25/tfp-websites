@@ -64,10 +64,18 @@ dist/
 ├── .htaccess         Apache rules (routing, caching, compression)  ← hidden file
 ├── sitemap.xml       generated on every build
 ├── robots.txt
+├── PREVIEW-double-click-to-open.html   self-contained preview that opens from disk (optional on the server)
 ├── favicon.svg
 ├── assets/           JavaScript and CSS (file names change on every build)
 └── img/              logos, packs, banners, SLUQ images
 ```
+
+### Why `index.html` is blank when double-clicked
+
+`dist/index.html` must be **served by a web server**. Opened straight from disk (`file:///C:/...`), browsers block the site's JavaScript and CSS (CORS security), so the page stays blank. This is normal for React/Vue/Angular builds – it is not a build fault.
+
+- **To just look at the site:** double-click **`PREVIEW-double-click-to-open.html`** in `dist/` (a self-contained copy; addresses look like `...html#/sluq`).
+- **To test the real build locally:** in the `dist` folder run `npx serve -s .` → http://localhost:3000, or `python -m http.server 8080` → http://localhost:8080.
 
 ### Preview the build locally
 
@@ -286,7 +294,7 @@ git push origin main
 | Problem | Cause / fix |
 | --- | --- |
 | Pages other than Home show a server **404** after refresh | `.htaccess` missing or `mod_rewrite` off (Apache), or `try_files` missing (Nginx). Upload `.htaccess` / fix the server config. |
-| **Blank white page** | Site uploaded into a sub-folder, or `assets/` not uploaded. Files must be directly in the web root, or rebuild with `BASE`. |
+| **Blank white page** | Opened `index.html` by double-click (use a web server or the PREVIEW file – see section 3), site uploaded into a sub-folder, or `assets/` not uploaded. Files must be directly in the web root, or rebuild with `BASE`. |
 | Images missing | `img/` folder not uploaded, or file names changed. Check `dist/img`. |
 | Old version still showing | Browser cache – press **Ctrl + F5**; clear any hosting/CDN cache. |
 | Careers shows "No openings" although the sheet has jobs | Sheet not published as CSV, wrong tab published, `Active` not "Yes", `Closes` date passed, or Google's ~5-minute cache. |

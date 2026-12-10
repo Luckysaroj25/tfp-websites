@@ -15,6 +15,8 @@ const UNSPLASH = {
 }
 
 export const img = (path) => {
+  // Double-click preview included in the deploy zip: images from the zip's own img/ folder.
+  if (import.meta.env.VITE_OFFLINE_IMG_BASE) return import.meta.env.VITE_OFFLINE_IMG_BASE + path
   // Offline preview only: original images load from the current website, and files that
   // exist only in this project (SLUQ) load from the project's public/img folder.
   if (import.meta.env.VITE_IMG_BASE) {

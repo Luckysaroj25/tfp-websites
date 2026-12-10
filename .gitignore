@@ -6,3 +6,4 @@ deploy/
 Claude outputs/
 .DS_Store
 *.log
+offline-dist/
