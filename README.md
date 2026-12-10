@@ -91,6 +91,8 @@ The Retailer, Distributor and Contact forms check the details, then open **Whats
 
 ## Publish
 
+**Full step-by-step guide for the deployment team: [DEPLOYMENT.md](DEPLOYMENT.md)** (cPanel, Nginx, Netlify, Vercel, HTTPS, checklist, troubleshooting).
+
 ### On trimurtifoodproducts.com (cPanel / Apache hosting)
 
 ```bash
